@@ -14,7 +14,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import okio.ByteString
+import okio.ByteString.Companion.toByteString
 import org.json.JSONObject
 
 class IncomingCallActivity : AppCompatActivity() {
@@ -48,7 +48,7 @@ class IncomingCallActivity : AppCompatActivity() {
         resetAutoCloseTimer()
 
         audioManager = AudioStreamManager { pcmBytes ->
-            val byteString = ByteString.of(pcmBytes, 0, pcmBytes.size)
+            val byteString = pcmBytes.toByteString(0, pcmBytes.size)
             IntercomService.activeWebSocket?.send(byteString)
         }
 
